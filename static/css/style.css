@@ -1,0 +1,108 @@
+body {
+    min-width: 1040px;
+    margin: 0;
+    background: #f4f4f4;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.container {
+    width: 1000px;
+    margin: 25px auto;
+}
+
+header {
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+    padding: 5px 0 15px;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+h3 { margin-top: 30px; font-size: 19px; }
+
+a { color: #235d9f; }
+nav a { margin-right: 20px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin-bottom: 25px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th { background: #e9e9e9; }
+.actions { white-space: nowrap; }
+.actions a { margin-right: 10px; }
+
+button, .button {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid #1e5089;
+    border-radius: 3px;
+    background: #2867ad;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button:hover { background: #20558f; }
+.delete-button { background: #a63b3b; border-color: #903030; }
+
+.inline-form { display: inline; }
+.inline-form button { padding: 3px 10px; }
+
+.form-box {
+    width: 740px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+.form-box label { display: block; margin-bottom: 5px; }
+
+input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    padding: 7px;
+    font: inherit;
+    border: 1px solid #aaa;
+    border-radius: 2px;
+}
+
+.form-box input, .form-box select { width: 400px; }
+.form-box textarea { width: 650px; display: block; }
+
+.helptext {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: #666;
+}
+
+.errorlist { color: #a02020; }
+.messages { padding: 12px 30px; border: 1px solid #ccc; background: #fff; }
+
+.filters { margin-bottom: 25px; }
+.filters input { width: 220px; }
+.filters select { width: 180px; }
+.filters label, .filters button, .filters a { margin-left: 10px; }
+.filters label:first-child { margin-left: 0; }
+
+.question {
+    margin: 20px 0;
+    padding: 15px 20px;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+.question legend { padding: 0 8px; font-weight: bold; }
+.question label { display: block; margin: 10px 0; }
+.question input { margin-right: 8px; }

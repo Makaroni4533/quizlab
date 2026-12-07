@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Ошибка 500</h2>
+<p>Не удалось загрузить страницу. Попробуйте позже.</p>
+<a href="{% url 'quizzes:catalog' %}">На главную</a>
+{% endblock %}

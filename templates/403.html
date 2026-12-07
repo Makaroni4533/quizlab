@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Ошибка 403</h2>
+<p>У вас нет прав на просмотр или изменение этих данных.</p>
+<a href="{% url 'quizzes:catalog' %}">На главную</a>
+{% endblock %}

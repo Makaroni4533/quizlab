@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<p>Выберите один ответ на каждый вопрос.</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+        <fieldset class="question">
+            <legend>{{ forloop.counter }}. {{ field.label }}</legend>
+            {{ field.errors }}
+            {{ field }}
+        </fieldset>
+    {% endfor %}
+    <button type="submit">Завершить</button>
+</form>
+{% endblock %}

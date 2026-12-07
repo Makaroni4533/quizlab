@@ -1,0 +1,27 @@
+{% extends "admin/change_form.html" %}
+{% load admin_urls %}
+
+{% block content_subtitle %}{% endblock %}
+{% block object-tools-items %}{% endblock %}
+
+{% block form_top %}
+    {% if opts.model_name == "question" %}
+        <p>Ниже заполните от 2 до 6 вариантов и отметьте один правильный ответ.</p>
+    {% elif opts.model_name == "quiz" and add %}
+        <p>Сначала сохраните викторину. Затем добавьте вопросы через раздел «Вопросы».</p>
+    {% endif %}
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+    <div class="submit-row">
+        {% if has_change_permission or add %}
+            <input type="submit" value="Сохранить" class="default" name="_save">
+        {% endif %}
+        {% if has_view_permission %}
+            <a href="{% url opts|admin_urlname:'changelist' %}" class="back-to-list">Вернуться к списку</a>
+        {% endif %}
+        {% if change and has_delete_permission %}
+            <a href="{% url opts|admin_urlname:'delete' original.pk|admin_urlquote %}" class="delete-link">Удалить</a>
+        {% endif %}
+    </div>
+{% endblock %}

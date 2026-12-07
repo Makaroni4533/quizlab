@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<p>{{ quiz.description|linebreaksbr }}</p>
+<p>Категория: {{ quiz.category }}</p>
+<p>Автор: {{ quiz.author.username }}</p>
+<p>Количество вопросов: {{ quiz.questions.count }}</p>
+
+{% if quiz.is_published %}
+    <a class="button" href="{% url 'quizzes:take' quiz.pk %}">Пройти викторину</a>
+{% else %}
+    <p>Эта викторина пока находится в черновиках.</p>
+{% endif %}
+
+{% if can_edit %}
+    <a href="{% url 'quizzes:edit' quiz.pk %}">Редактировать</a>
+    <a href="{% url 'quizzes:delete' quiz.pk %}">Удалить</a>
+{% endif %}
+<p><a href="{% url 'quizzes:catalog' %}">Вернуться к списку</a></p>
+{% endblock %}

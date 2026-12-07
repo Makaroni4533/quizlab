@@ -1,0 +1,17 @@
+{% if cl.search_fields %}
+    <div id="toolbar">
+        <form id="changelist-search" method="get" role="search">
+            <label for="searchbar">Поиск:</label>
+            <input id="searchbar" name="{{ search_var }}" type="text" value="{{ cl.query }}" size="40"{% if cl.search_help_text %} aria-describedby="searchbar_helptext"{% endif %}>
+            <button type="submit">Найти</button>
+            {% if cl.query %}
+                <a class="search-reset" href=".">Сбросить поиск</a>
+                <span>Найдено: {{ cl.result_count }}</span>
+            {% endif %}
+            {% for key, value in cl.params.items %}
+                {% if key != search_var %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}
+            {% endfor %}
+            {% if cl.search_help_text %}<div class="help" id="searchbar_helptext">{{ cl.search_help_text }}</div>{% endif %}
+        </form>
+    </div>
+{% endif %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Список викторин</h2>
+
+<form method="get" class="filters">
+    <label for="search">Название:</label>
+    <input id="search" name="search" type="text" value="{{ search }}" maxlength="100">
+    <label for="category">Категория:</label>
+    <select id="category" name="category">
+        <option value="">Все категории</option>
+        {% for category in categories %}
+            <option value="{{ category.pk }}" {% if category.pk|stringformat:"s" == selected_category %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Найти</button>
+    <a href="{% url 'quizzes:catalog' %}">Сбросить</a>
+</form>
+
+<table>
+    <thead>
+        <tr><th>Название</th><th>Категория</th><th>Вопросов</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for quiz in quizzes %}
+            <tr>
+                <td>{{ quiz.title }}</td>
+                <td>{{ quiz.category }}</td>
+                <td>{{ quiz.questions.count }}</td>
+                <td><a href="{% url 'quizzes:detail' quiz.pk %}">Открыть</a></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Викторины не найдены.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

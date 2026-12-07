@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} — {{ site_title }}{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block responsive %}{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+    <div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>
+{% endblock %}
+
+{% block usertools %}
+    {% if has_permission %}
+        <div id="user-tools">
+            <span>Пользователь: <strong>{{ user.username }}</strong></span>
+            <a href="/">Открыть сайт</a>
+            <a href="{% url 'admin:password_change' %}">Изменить пароль</a>
+            <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block nav-global %}
+    {% if has_permission %}
+        <nav class="admin-menu" aria-label="Разделы админки">
+            <a href="{% url 'admin:index' %}">Главная</a>
+            {% for app in available_apps %}
+                {% for model in app.models %}
+                    {% if model.object_name != "Group" and model.admin_url %}
+                        <a href="{{ model.admin_url }}">{% if model.object_name == "Attempt" %}Результаты{% else %}{{ model.name }}{% endif %}</a>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </nav>
+    {% endif %}
+{% endblock %}

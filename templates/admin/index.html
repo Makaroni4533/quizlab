@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div id="content-main">
+    <p>Выберите раздел. Вопросы и варианты ответов редактируются на одной странице.</p>
+    <table class="admin-home">
+        <thead><tr><th>Раздел</th><th>Что здесь можно сделать</th><th>Действия</th></tr></thead>
+        <tbody>
+            {% for app in app_list %}
+                {% for model in app.models %}
+                    {% if model.object_name != "Group" %}
+                        <tr>
+                            <th>{% if model.object_name == "Attempt" %}Результаты{% else %}{{ model.name }}{% endif %}</th>
+                            <td>
+                                {% if model.object_name == "Quiz" %}Изменить название, описание и публикацию викторины.
+                                {% elif model.object_name == "Question" %}Добавить вопрос и его варианты ответа.
+                                {% elif model.object_name == "Category" %}Добавить или изменить категории.
+                                {% elif model.object_name == "Attempt" %}Посмотреть баллы пользователей за прохождение.
+                                {% elif model.object_name == "User" %}Посмотреть пользователей и настроить их доступ.
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if model.admin_url %}<a href="{{ model.admin_url }}">Открыть список</a>{% endif %}
+                                {% if model.add_url %}<a href="{{ model.add_url }}">Добавить</a>{% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            {% empty %}
+                <tr><td colspan="3">Нет доступных разделов.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

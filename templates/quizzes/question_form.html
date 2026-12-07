@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Вопрос для викторины «{{ quiz.title }}»</h2>
+<p>Заполните минимум два варианта ответа. Остальные можно оставить пустыми.</p>
+
+<form method="post" class="form-box">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить вопрос</button>
+</form>
+
+<p><a href="{% url 'quizzes:edit' quiz.pk %}">Назад к викторине</a></p>
+{% endblock %}

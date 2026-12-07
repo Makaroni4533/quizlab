@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Результат прохождения</h2>
+<p>Викторина: {{ attempt.quiz_title }}</p>
+<p>Правильных ответов: {{ attempt.score }} из {{ attempt.total_questions }}</p>
+<p>Результат: <strong>{{ attempt.percentage }}%</strong></p>
+<p>Дата: {{ attempt.completed_at|date:'d.m.Y H:i' }}</p>
+
+{% if attempt.quiz and attempt.quiz.is_published %}
+    <a href="{% url 'quizzes:take' attempt.quiz_id %}">Пройти ещё раз</a>
+{% endif %}
+<p><a href="{% url 'quizzes:dashboard' %}">Личный кабинет</a></p>
+<p><a href="{% url 'quizzes:catalog' %}">Все викторины</a></p>
+{% endblock %}
