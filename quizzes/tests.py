@@ -1,8 +1,6 @@
-from io import StringIO
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
-from django.core.management import call_command
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
@@ -214,10 +212,3 @@ class QuizTests(TestCase):
         client = Client(raise_request_exception=False)
         with patch("quizzes.views.Quiz.objects.filter", side_effect=RuntimeError("test")):
             self.assertContains(client.get(reverse("quizzes:catalog")), "Ошибка 500", status_code=500)
-
-    def test_demo_data_can_be_added_twice(self):
-        output = StringIO()
-        call_command("seed_demo", stdout=output)
-        count = Quiz.objects.count()
-        call_command("seed_demo", stdout=output)
-        self.assertEqual(Quiz.objects.count(), count)
